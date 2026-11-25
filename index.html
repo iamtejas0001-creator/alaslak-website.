@@ -9,8 +9,8 @@
 <meta property="og:url" content="https://alaslakcarpentry.com/">
 <meta property="og:title" content="Al Aslak Al Fidiyah Carpentry, Al Twar, Dubai">
 <meta property="og:description" content="Custom wardrobes, kitchens, TV units, wall paneling, wood flooring and furniture. Call or WhatsApp 050 788 6019.">
-<meta property="og:image" content="https://alaslakcarpentry.com/img/WR-03.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Al Aslak Al Fidiyah Sanitary & Electrical Fittings","alternateName":"Al Aslak Al Fidiyah Carpentry","url":"https://alaslakcarpentry.com/","logo":"https://alaslakcarpentry.com/img/logo-light.png","image":"https://alaslakcarpentry.com/img/WR-03.jpg","telephone":"+971507886019","address":{"@type":"PostalAddress","streetAddress":"6, 15A Street, Al Twar First","addressLocality":"Dubai","addressCountry":"AE"},"geo":{"@type":"GeoCoordinates","latitude":25.2727928,"longitude":55.3630799},"areaServed":"Dubai"}</script>
+<meta property="og:image" content="https://alaslakcarpentry.com/img/hero-8.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Al Aslak Al Fidiyah Sanitary & Electrical Fittings","alternateName":"Al Aslak Al Fidiyah Carpentry","url":"https://alaslakcarpentry.com/","logo":"https://alaslakcarpentry.com/img/logo-light.png","image":"https://alaslakcarpentry.com/img/hero-8.jpg","telephone":"+971507886019","address":{"@type":"PostalAddress","streetAddress":"6, 15A Street, Al Twar First","addressLocality":"Dubai","addressCountry":"AE"},"geo":{"@type":"GeoCoordinates","latitude":25.2727928,"longitude":55.3630799},"areaServed":"Dubai"}</script>
 <meta name="description" content="Al Aslak Al Fidiyah: carpentry, wood flooring, sanitary and electrical fittings in Al Twar, Dubai.">
 <link rel="icon" type="image/png" href="img/logo-light.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -301,6 +301,62 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 .num2{font-size:14px;color:var(--muted)}.num2 b{color:var(--ink);font-family:var(--display);direction:ltr;unicode-bidi:isolate}
 
 .toast{position:fixed;inset-inline:0;bottom:max(20px,env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90vw;background:var(--oak);color:#1a120c;padding:10px 18px;border-radius:999px;font-weight:600;z-index:30}
+
+.hs{position:relative;overflow:hidden;isolation:isolate;color:#fff;height:calc(100svh - 72px);min-height:600px;max-height:920px;display:flex;flex-direction:column;justify-content:flex-end;background:#1a120c}
+.hs-slides,.hs-slide,.hs-shade{position:absolute;inset:0}
+.hs-slides{z-index:-2;overflow:hidden}.hs-shade{z-index:-1;background:linear-gradient(90deg,rgba(18,12,8,.86) 0%,rgba(18,12,8,.62) 38%,rgba(18,12,8,.12) 75%,rgba(18,12,8,.05) 100%),linear-gradient(0deg,rgba(18,12,8,.75) 0%,rgba(18,12,8,0) 34%)}
+#app[data-lang="ar"] .hs-shade{background:linear-gradient(270deg,rgba(18,12,8,.86) 0%,rgba(18,12,8,.62) 38%,rgba(18,12,8,.12) 75%,rgba(18,12,8,.05) 100%),linear-gradient(0deg,rgba(18,12,8,.75) 0%,rgba(18,12,8,0) 34%)}
+.hs-slide{opacity:0;transition:opacity 1.1s ease}.hs-slide.on{opacity:1}
+.hs-slide img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;transform:scale(1.02)}
+.hs-slide.on img{animation:hsZoom 8s ease-out forwards}
+@keyframes hsZoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hs-content{display:flex;flex-direction:column;gap:22px;padding-block:28px 26px;width:100%;box-sizing:border-box}
+.hs-brand{display:flex;align-items:center;gap:16px}
+.hs-brand img{width:92px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));flex:none}
+.hs-brand h1{font:700 clamp(22px,2.6vw,30px)/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase;display:flex;flex-direction:column;gap:6px;color:#fff;margin:0}
+.hs-brand small{font:500 14px var(--body);letter-spacing:.14em;color:#E9C08C}
+#app[data-lang="ar"] .hs-brand small{letter-spacing:0;font:600 15px var(--arabic)}
+.hs-texts{display:grid;max-width:640px}
+.hs-text{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;visibility:hidden;min-width:0}
+.hs-text.on{opacity:1;transform:none;visibility:visible;transition-delay:.25s}
+.hs-count{font:600 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#E9C08C;margin-bottom:12px}
+#app[data-lang="ar"] .hs-count{letter-spacing:0;font:600 15px var(--arabic)}
+.hs-count b{color:#fff;font-size:15px}
+.hs-tag{display:inline-block;background:#C99A68;color:#1a120c;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;margin-bottom:12px}
+#app[data-lang="ar"] .hs-tag{font:700 13px var(--arabic);letter-spacing:0}
+.hs-text h2{font-size:clamp(34px,5.2vw,64px);line-height:1.05;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35);max-width:15ch;margin:0}
+#app[data-lang="ar"] .hs-text h2{line-height:1.3}
+.hs-text p{color:#EADCC9;font-size:clamp(15px,1.4vw,18px);line-height:1.6;max-width:48ch;margin:16px 0 14px}
+.hs-link{color:#E9C08C;font-weight:600;text-decoration:none;font-size:15px}.hs-link:hover{color:#fff}.hs-link .arr{display:inline-block;transition:transform .2s}.hs-link:hover .arr{transform:translateX(4px)}
+#app[data-lang="ar"] .hs-link .arr{transform:scaleX(-1)}
+.hs .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hs-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}.hs-ghost:hover{background:rgba(255,255,255,.12)}
+.hs-nav{display:flex;align-items:center;gap:14px;padding-block:0 26px;width:100%;box-sizing:border-box}
+.hs-tabs{flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;min-width:0}
+.hs-tab{background:none;border:0;padding:8px 0 0;color:rgba(255,255,255,.62);text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:9px;min-width:0;font:500 13px var(--body)}
+#app[data-lang="ar"] .hs-tab{font:600 14px var(--arabic)}
+.hs-tab .bar{height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden;display:block}
+.hs-tab .bar i{display:block;height:100%;width:0;background:#E9C08C}
+.hs-tab.done .bar i{width:100%}
+.hs-tab.on{color:#fff}.hs-tab.on .bar i{animation:hsFill var(--hs-dur,7s) linear forwards}
+.hs.paused .hs-tab.on .bar i{animation-play-state:paused}
+@keyframes hsFill{from{width:0}to{width:100%}}
+.hs-tab .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-tab:hover{color:#fff}
+.hs-arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(18,12,8,.3);color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center;padding:0}
+.hs-arrow:hover{background:rgba(255,255,255,.15)}
+#app[data-lang="ar"] .hs-arrow span{display:inline-block;transform:scaleX(-1)}
+@media (max-width:760px){
+ .hs{height:calc(100svh - 64px);min-height:560px;max-height:none}
+ .hs-shade{background:linear-gradient(0deg,rgba(18,12,8,.92) 0%,rgba(18,12,8,.7) 45%,rgba(18,12,8,.15) 75%,rgba(18,12,8,.35) 100%)!important}
+ .hs-brand img{width:64px}.hs-brand h1{font-size:19px}.hs-brand small{font-size:12px}
+ .hs-text h2{font-size:32px}.hs-text p{font-size:15px;margin:10px 0}
+ .hs-content{gap:16px;padding-block:16px 18px}
+ .hs-tabs{gap:6px}.hs-tab .lbl{display:none}.hs-tab{padding:14px 0}
+ .hs-arrow{width:40px;height:40px}
+ .hs .ctas .btn{padding:12px 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.hs-slide,.hs-text{transition:none}.hs-slide.on img{animation:none}.hs-tab.on .bar i{animation:none;width:100%}}
 </style>
 
 
@@ -316,24 +372,65 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </div></header>
 
 <main id="home">
-<section class="hero" id="top"><div class="wrap">
-  <div>
-    <img class="hlogo lg-l" src="img/logo-light.png" alt="Al Aslak Al Fidiyah logo" width="240" height="224"><img class="hlogo lg-d" src="img/logo-dark.png" alt="Al Aslak Al Fidiyah logo" width="240" height="224">
-    <div class="ar-name">الاسلاك الفضية للتمديدات الصحية والكهربائية</div>
-    <h1>Al Aslak<br>Al Fidiyah</h1>
-    <div class="sub"><span lang="en">Carpentry &amp; Wood Flooring Works · Al Twar, Dubai</span><span lang="ar">أعمال النجارة والأرضيات الخشبية · الطوار، دبي</span></div>
-    <p class="lead"><span lang="en">Made-to-measure wardrobes, kitchens, TV walls, wall paneling and furniture for homes, villas and offices. Measured on site, built in our Al Twar workshop and installed by our own team.</span><span lang="ar">خزائن ملابس ومطابخ وجدران تلفزيون وتكسيات جدران وأثاث حسب المقاس للمنازل والفلل والمكاتب. نأخذ المقاسات في الموقع، ونصنع في ورشتنا في الطوار، ويقوم فريقنا بالتركيب.</span></p>
-    <div class="ctas">
-      <a class="btn btn-wa" href="https://wa.me/971507886019?text=Hello%2C%20I%20saw%20your%20catalog%20and%20would%20like%20a%20quotation.%0A%0A%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%E0%A4%A8%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%95%E0%A5%88%E0%A4%9F%E0%A4%B2%E0%A5%89%E0%A4%97%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%BE%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span lang="en">Get a quote on WhatsApp</span><span lang="ar">اطلب عرض سعر على واتساب</span></a>
-      <a class="btn btn-ghost" href="#gallery"><span lang="en">Browse 60 designs</span><span lang="ar">تصفح 60 تصميماً</span></a>
-    </div>
-    <div class="facts">
-      <div><b>60</b><span lang="en">numbered designs</span><span lang="ar">تصميماً مرقماً</span></div>
-      <div><b>6</b><span lang="en">categories</span><span lang="ar">فئات</span></div>
-      <div><b><span lang="en">Own workshop</span><span lang="ar">ورشة خاصة</span></b><span lang="en">Al Twar 1, Dubai</span><span lang="ar">الطوار 1، دبي</span></div>
-    </div>
+<section class="hs" id="top" aria-roledescription="carousel" aria-label="Our work">
+  <div class="hs-slides" aria-hidden="true"><div class="hs-slide on" data-i="0"><img src="img/hero-8.jpg" alt="" style="object-position:50% 55%"  decoding="async"></div><div class="hs-slide" data-i="1"><img src="img/hero-1.jpg" alt="" style="object-position:50% 42%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="2"><img src="img/hero-2.jpg" alt="" style="object-position:50% 38%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="3"><img src="img/hero-9.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="4"><img src="img/hero-3.jpg" alt="" style="object-position:50% 55%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="5"><img src="img/hero-10.jpg" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="6"><img src="img/hero-5.jpg" alt="" style="object-position:50% 48%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="7"><img src="img/hero-6.jpg" alt="" style="object-position:50% 60%" loading="lazy" decoding="async"></div><div class="hs-slide" data-i="8"><img src="img/hero-7.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"></div></div>
+  <div class="hs-shade" aria-hidden="true"></div>
+  <div class="wrap hs-content">
+    <div class="hs-brand"><img src="img/logo-dark.png" alt="Al Aslak Al Fidiyah logo" width="92" height="86"><h1><span>Al Aslak Al Fidiyah</span><small><span lang="en">Carpentry &amp; Wood Flooring · Al Twar, Dubai</span><span lang="ar">الاسلاك الفضية · النجارة والأرضيات الخشبية · الطوار، دبي</span></small></h1></div>
+    <div class="hs-texts" aria-live="polite"><div class="hs-text on" data-i="0" >
+      <div class="hs-count"><b>01</b> / 09 · <span lang="en">Living rooms</span><span lang="ar">غرف المعيشة</span></div>
+      <h2><span lang="en">Living rooms finished in warm wood</span><span lang="ar">غرف معيشة بلمسة خشبية دافئة</span></h2>
+      <p><span lang="en">Wooden ceiling beams, lattice partitions, wall panels and built-in units that give your home a complete, elegant look.</span><span lang="ar">عوارض سقف خشبية وقواطع شبكية وتكسيات جدران ووحدات مدمجة تمنح منزلك مظهراً أنيقاً ومتكاملاً.</span></p>
+      <a class="hs-link" href="#col-tv" tabindex="0"><span lang="en">See living room designs</span><span lang="ar">شاهد تصاميم غرف المعيشة</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="1" aria-hidden="true">
+      <div class="hs-count"><b>02</b> / 09 · <span lang="en">Wardrobes</span><span lang="ar">خزائن الملابس</span></div>
+      <h2><span lang="en">Wardrobes made to fit your wall</span><span lang="ar">خزائن ملابس بمقاس جدارك</span></h2>
+      <p><span lang="en">Floor-to-ceiling wardrobes with smooth doors, smart storage and soft LED lighting, built to the exact size of your room.</span><span lang="ar">خزائن من الأرض إلى السقف بأبواب سلسة وتخزين ذكي وإضاءة LED هادئة، مصنوعة بالمقاس الدقيق لغرفتك.</span></p>
+      <a class="hs-link" href="#col-hinged" tabindex="-1"><span lang="en">See wardrobe designs</span><span lang="ar">شاهد تصاميم الخزائن</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="2" aria-hidden="true">
+      <div class="hs-count"><b>03</b> / 09 · <span lang="en">Our work</span><span lang="ar">أعمالنا</span></div><span class="hs-tag"><span lang="en">Our work · Design No. WR-03</span><span lang="ar">من أعمالنا · رقم التصميم WR-03</span></span>
+      <h2><span lang="en">Built in our own Al Twar workshop</span><span lang="ar">تُصنع في ورشتنا في الطوار</span></h2>
+      <p><span lang="en">We measure on site, make every piece in our workshop and install it with our own team. This LED corner wardrobe is one of our jobs.</span><span lang="ar">نأخذ المقاسات في الموقع ونصنع كل قطعة في ورشتنا ويركبها فريقنا. هذه الخزانة الركنية بإضاءة LED من أعمالنا.</span></p>
+      <a class="hs-link" href="#gallery" tabindex="-1"><span lang="en">See our 60 designs</span><span lang="ar">شاهد 60 تصميماً من أعمالنا</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="3" aria-hidden="true">
+      <div class="hs-count"><b>04</b> / 09 · <span lang="en">Kitchens</span><span lang="ar">المطابخ</span></div>
+      <h2><span lang="en">Kitchens that work as hard as you do</span><span lang="ar">مطابخ عملية لكل يوم</span></h2>
+      <p><span lang="en">Gloss cabinets, open display shelves, marble backsplashes and hidden LED strips, finished in the colours you choose.</span><span lang="ar">خزائن لامعة ورفوف عرض مفتوحة وخلفيات رخامية وإضاءة LED مخفية، بالألوان التي تختارها.</span></p>
+      <a class="hs-link" href="#col-kitchen" tabindex="-1"><span lang="en">See kitchen designs</span><span lang="ar">شاهد تصاميم المطابخ</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="4" aria-hidden="true">
+      <div class="hs-count"><b>05</b> / 09 · <span lang="en">Walk-in closets</span><span lang="ar">غرف الملابس</span></div>
+      <h2><span lang="en">Walk-in closets with a luxury feel</span><span lang="ar">غرف ملابس بلمسة فاخرة</span></h2>
+      <p><span lang="en">Hanging rails, drawers, shoe racks and a lit dressing mirror, planned around how you get ready every day.</span><span lang="ar">قضبان تعليق وأدراج ورفوف أحذية ومرآة مضيئة، مصممة حسب طريقة استعدادك كل يوم.</span></p>
+      <a class="hs-link" href="#col-walkin" tabindex="-1"><span lang="en">See walk-in closets</span><span lang="ar">شاهد غرف الملابس</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="5" aria-hidden="true">
+      <div class="hs-count"><b>06</b> / 09 · <span lang="en">Custom furniture</span><span lang="ar">أثاث حسب الطلب</span></div>
+      <h2><span lang="en">Custom pieces, carved by hand</span><span lang="ar">قطع خاصة منحوتة بإتقان</span></h2>
+      <p><span lang="en">Dressing tables, consoles and statement furniture with carved details, made to order in the wood and finish you choose.</span><span lang="ar">تسريحات وطاولات جانبية وقطع مميزة بنقوش دقيقة، تُصنع حسب الطلب بالخشب والتشطيب الذي تختاره.</span></p>
+      <a class="hs-link" href="#carpentry" tabindex="-1"><span lang="en">See carpentry services</span><span lang="ar">شاهد خدمات النجارة</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="6" aria-hidden="true">
+      <div class="hs-count"><b>07</b> / 09 · <span lang="en">TV units</span><span lang="ar">وحدات التلفزيون</span></div>
+      <h2><span lang="en">TV walls that bring the room together</span><span lang="ar">جدران تلفزيون تكمل جمال الغرفة</span></h2>
+      <p><span lang="en">Marble-look backdrops, fluted panels, floating consoles and hidden cables for a clean, finished living room.</span><span lang="ar">خلفيات بتصميم رخامي وألواح مضلعة ووحدات معلقة وأسلاك مخفية لغرفة معيشة أنيقة ومتكاملة.</span></p>
+      <a class="hs-link" href="#col-tv" tabindex="-1"><span lang="en">See TV unit designs</span><span lang="ar">شاهد وحدات التلفزيون</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="7" aria-hidden="true">
+      <div class="hs-count"><b>08</b> / 09 · <span lang="en">Wood flooring</span><span lang="ar">الأرضيات الخشبية</span></div>
+      <h2><span lang="en">Warm wood floors and interior woodwork</span><span lang="ar">أرضيات خشبية دافئة وأعمال خشبية داخلية</span></h2>
+      <p><span lang="en">Wooden and laminate flooring, wall cladding, entry units and doors that tie the whole home together.</span><span lang="ar">أرضيات خشبية ولامينيت وتكسيات جدران ووحدات مداخل وأبواب تكمل جمال المنزل.</span></p>
+      <a class="hs-link" href="#col-wood" tabindex="-1"><span lang="en">See interior woodwork</span><span lang="ar">شاهد الأعمال الخشبية</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div><div class="hs-text" data-i="8" aria-hidden="true">
+      <div class="hs-count"><b>09</b> / 09 · <span lang="en">Study rooms</span><span lang="ar">غرف الدراسة</span></div>
+      <h2><span lang="en">Study desks and home offices</span><span lang="ar">مكاتب دراسة ومكاتب منزلية</span></h2>
+      <p><span lang="en">Built-in desks, bookshelves and display units that turn any corner into a calm place to work or study.</span><span lang="ar">مكاتب مدمجة ومكتبات ووحدات عرض تحول أي زاوية إلى مكان هادئ للعمل أو الدراسة.</span></p>
+      <a class="hs-link" href="#col-office" tabindex="-1"><span lang="en">See home office designs</span><span lang="ar">شاهد تصاميم المكاتب</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div></div>
+    <div class="ctas"><a class="btn btn-wa" href="https://wa.me/971507886019?text=Hello%2C%20I%20saw%20your%20catalog%20and%20would%20like%20a%20quotation.%0A%0A%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%E0%A4%A8%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%95%E0%A5%88%E0%A4%9F%E0%A4%B2%E0%A5%89%E0%A4%97%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%BE%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span lang="en">Get a quote on WhatsApp</span><span lang="ar">اطلب عرض سعر على واتساب</span></a><a class="btn hs-ghost" href="#gallery"><span lang="en">Browse 60 designs</span><span lang="ar">تصفح 60 تصميماً</span></a></div>
   </div>
-</div></section>
+  <div class="wrap hs-nav">
+    <button type="button" class="hs-arrow" id="hsPrev" aria-label="Previous slide"><span aria-hidden="true">‹</span></button>
+    <div class="hs-tabs" role="group" aria-label="Choose a slide"><button type="button" class="hs-tab on" data-i="0" aria-label="Slide 1: Living rooms"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Living rooms</span><span lang="ar">غرف المعيشة</span></span></button><button type="button" class="hs-tab" data-i="1" aria-label="Slide 2: Wardrobes"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Wardrobes</span><span lang="ar">خزائن الملابس</span></span></button><button type="button" class="hs-tab" data-i="2" aria-label="Slide 3: Our work"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Our work</span><span lang="ar">أعمالنا</span></span></button><button type="button" class="hs-tab" data-i="3" aria-label="Slide 4: Kitchens"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Kitchens</span><span lang="ar">المطابخ</span></span></button><button type="button" class="hs-tab" data-i="4" aria-label="Slide 5: Walk-in closets"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Walk-in closets</span><span lang="ar">غرف الملابس</span></span></button><button type="button" class="hs-tab" data-i="5" aria-label="Slide 6: Custom furniture"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Custom furniture</span><span lang="ar">أثاث حسب الطلب</span></span></button><button type="button" class="hs-tab" data-i="6" aria-label="Slide 7: TV units"><span class="bar"><i></i></span><span class="lbl"><span lang="en">TV units</span><span lang="ar">وحدات التلفزيون</span></span></button><button type="button" class="hs-tab" data-i="7" aria-label="Slide 8: Wood flooring"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Wood flooring</span><span lang="ar">الأرضيات الخشبية</span></span></button><button type="button" class="hs-tab" data-i="8" aria-label="Slide 9: Study rooms"><span class="bar"><i></i></span><span class="lbl"><span lang="en">Study rooms</span><span lang="ar">غرف الدراسة</span></span></button></div>
+    <button type="button" class="hs-arrow" id="hsNext" aria-label="Next slide"><span aria-hidden="true">›</span></button>
+  </div>
+</section>
 
 <section class="block teaser"><div class="wrap">
   <div class="head"><div><div class="eyebrow"><span lang="en">What we do</span><span lang="ar">خدماتنا</span></div><h2><span lang="en">One team for the whole job</span><span lang="ar">فريق واحد لكل العمل</span></h2></div>
@@ -576,6 +673,29 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{co
   navigator.clipboard.writeText(v).then(()=>say(ar?'تم نسخ الرقم':'Number copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);say(ar?'الرقم محدد، انسخه':'Number selected, copy it')})}));
 try{const l=localStorage.getItem('lang');if(l)setLang(l);const f=localStorage.getItem('f');if(f&&(f==='all'||catOf(f)))filter=f}catch(_){}
 drawFilters();drawGrid();route();
+
+(function(){const hs=document.querySelector('.hs');if(!hs)return;const N=hs.querySelectorAll('.hs-slide').length,DUR=7000;
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,t=null,paused=false,left=DUR,start=0;
+  hs.style.setProperty('--hs-dur',DUR/1000+'s');
+  function go(i,user){i=(i+N)%N;const q=s=>hs.querySelectorAll(s);
+    q('.hs-slide').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i){const im=e.querySelector('img');im.loading='eager';im.style.animation='none';void im.offsetWidth;im.style.animation=''}});
+    q('.hs-text').forEach((e,k)=>{const on=k===i;e.classList.toggle('on',on);on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true');e.querySelector('.hs-link').tabIndex=on?0:-1});
+    q('.hs-tab').forEach((e,k)=>{e.classList.remove('on');e.classList.toggle('done',k<i);const b=e.querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation='';if(k===i){e.classList.add('on');e.setAttribute('aria-current','true')}else e.removeAttribute('aria-current')});
+    const nx=hs.querySelector(`.hs-slide[data-i="${(i+1)%N}"] img`);if(nx)nx.loading='eager';
+    cur=i;left=DUR;schedule()}
+  function schedule(){clearTimeout(t);if(rm||paused)return;start=Date.now();t=setTimeout(()=>go(cur+1),left)}
+  function pause(){if(paused)return;paused=true;hs.classList.add('paused');clearTimeout(t);left=Math.max(400,left-(Date.now()-start))}
+  function resume(){if(!paused)return;paused=false;hs.classList.remove('paused');schedule()}
+  hs.querySelectorAll('.hs-tab').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
+  const rtl=()=>app.dataset.lang==='ar';
+  document.getElementById('hsPrev').onclick=()=>go(cur+(rtl()?1:-1));document.getElementById('hsNext').onclick=()=>go(cur+(rtl()?-1:1));
+  hs.addEventListener('mouseenter',pause);hs.addEventListener('mouseleave',resume);
+  hs.addEventListener('focusin',pause);hs.addEventListener('focusout',e=>{if(!hs.contains(e.relatedTarget))resume()});
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+  hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+(rtl()?-1:1));if(e.key==='ArrowLeft')go(cur+(rtl()?1:-1))});
+  let x0=null,y0=null;hs.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  hs.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+((dx<0)!==rtl()?1:-1));x0=null},{passive:true});
+  go(0);})();
 (function(){const SEL='.card,.colpic',lp=document.getElementById('lp');let t=null,sx=0,sy=0,skip=false;
   function open(el){let pid,title,label,en,ar,hi;
     if(el.classList.contains('colpic')){const c=COLS[+el.dataset.col],n=+el.dataset.j+1;pid='col-'+c.k+'-'+n;title=c;label=String(n).padStart(2,'0');

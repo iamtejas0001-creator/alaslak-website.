@@ -377,6 +377,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </style>
 
 
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KBXC5FNY5F"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KBXC5FNY5F');
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('a[href],button.copy');
+  if (!el) return;
+  if (el.matches('button.copy')) { gtag('event', 'copy_number', { phone_number: el.getAttribute('data-v') || '' }); return; }
+  var h = el.getAttribute('href') || '';
+  var label = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (h.indexOf('tel:') === 0) gtag('event', 'call_click', { phone_number: h.slice(4), link_text: label });
+  else if (h.indexOf('wa.me') !== -1) gtag('event', 'whatsapp_click', { link_text: label });
+  else if (h.indexOf('google.com/maps') !== -1) gtag('event', 'map_click', { link_text: label });
+  else if (/\.pdf$|\/catalog\//.test(h)) gtag('event', 'catalog_download', { file: h.split('/').pop() });
+  else if (/contact\.vcf/.test(h)) gtag('event', 'save_contact');
+}, true);
+</script>
 </head>
 <body>
 <div id="app" data-lang="en">

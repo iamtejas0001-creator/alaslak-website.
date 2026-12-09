@@ -2,3 +2,5 @@
   Content-Type: text/vcard; charset=utf-8
 /catalog/*
   Content-Type: application/pdf
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

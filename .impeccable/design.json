@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-09T11:20:07.726618+00:00",
+ "title": "Design System: Al Aslak Al Fidiyah",
+ "extensions": {
+  "colorMeta": {
+   "walnut": {
+    "role": "primary",
+    "displayName": "Walnut",
+    "canonical": "#2B1E16",
+    "tonalRamp": [
+     "#140D09",
+     "#2B1E16",
+     "#4A3628",
+     "#6B5240",
+     "#8F735E",
+     "#B49A86",
+     "#D8C7B8",
+     "#F2E9E1"
+    ]
+   },
+   "oak": {
+    "role": "primary",
+    "displayName": "Honey Oak",
+    "canonical": "#B8895A",
+    "tonalRamp": [
+     "#3D2A16",
+     "#5E4126",
+     "#8A5F35",
+     "#B8895A",
+     "#C99A68",
+     "#DDB98F",
+     "#EDD7BB",
+     "#F8EEE1"
+    ]
+   },
+   "whatsapp-green": {
+    "role": "secondary",
+    "displayName": "WhatsApp Green",
+    "canonical": "#177A47",
+    "tonalRamp": [
+     "#06301A",
+     "#0B4728",
+     "#106038",
+     "#177A47",
+     "#2E9862",
+     "#5CB685",
+     "#9CD5B4",
+     "#DDF1E5"
+    ]
+   },
+   "plaster": {
+    "role": "neutral",
+    "displayName": "Plaster",
+    "canonical": "#F7F3EE",
+    "tonalRamp": [
+     "#241B15",
+     "#6E6052",
+     "#A59684",
+     "#E2D7C9",
+     "#EFE7DC",
+     "#F7F3EE",
+     "#FBF9F6",
+     "#FFFFFF"
+    ]
+   }
+  },
+  "shadows": [
+   {
+    "name": "price-panel",
+    "value": "0 18px 40px rgba(43,30,22,.18)",
+    "purpose": "Walnut minimum-charge card"
+   },
+   {
+    "name": "phone-bar",
+    "value": "0 -8px 24px rgba(20,14,10,.10)",
+    "purpose": "Mobile Call/WhatsApp bar"
+   }
+  ],
+  "motion": [
+   {
+    "name": "hover",
+    "value": "0.15s ease-out",
+    "purpose": "Border and colour changes on rows and chips"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "480px"
+   },
+   {
+    "name": "bar",
+    "value": "760px"
+   },
+   {
+    "name": "stack",
+    "value": "900px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "WhatsApp Button",
+   "kind": "button",
+   "refersTo": "button-whatsapp",
+   "description": "Primary action on every screen.",
+   "html": "<a class=\"ds-btn-wa\" href=\"#\">Get a quote on WhatsApp</a>",
+   "css": ".ds-btn-wa{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:#177A47;color:#fff;font:600 15px/1 'Public Sans',system-ui,sans-serif;text-decoration:none}.ds-btn-wa:hover{background:#106038}.ds-btn-wa:focus-visible{outline:2px solid #8A5F35;outline-offset:3px}"
+  },
+  {
+   "name": "Line Button",
+   "kind": "button",
+   "refersTo": "button-line",
+   "description": "Secondary route.",
+   "html": "<a class=\"ds-btn-line\" href=\"#\">Browse 60 designs</a>",
+   "css": ".ds-btn-line{display:inline-flex;padding:13px 22px;border-radius:999px;border:1.5px solid #241B15;color:#241B15;font:600 15px/1 'Public Sans',system-ui,sans-serif;text-decoration:none}.ds-btn-line:hover{background:#241B15;color:#F7F3EE}"
+  },
+  {
+   "name": "Chip",
+   "kind": "chip",
+   "refersTo": "chip",
+   "description": "Popular jobs, filters, Dubai areas.",
+   "html": "<a class=\"ds-chip\" href=\"#\">IKEA assembly</a>",
+   "css": ".ds-chip{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid #E2D7C9;background:#fff;color:#241B15;font:500 14px/1 'Public Sans',system-ui,sans-serif;text-decoration:none}.ds-chip:hover{border-color:#B8895A;color:#8A5F35}"
+  },
+  {
+   "name": "Service Row",
+   "kind": "card",
+   "refersTo": "service-row",
+   "description": "Icon beside label, never stacked.",
+   "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-disc\">⌂</span>Door repair</a>",
+   "css": ".ds-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid #E2D7C9;border-radius:10px;background:#fff;color:#241B15;font:600 14px 'Public Sans',system-ui,sans-serif;text-decoration:none}.ds-row:hover{border-color:#B8895A}.ds-disc{width:40px;height:40px;border-radius:50%;background:#EFE7DC;color:#8A5F35;display:grid;place-items:center}"
+  },
+  {
+   "name": "Input",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Enquiry form fields.",
+   "html": "<input class=\"ds-input\" placeholder=\"05X XXX XXXX\">",
+   "css": ".ds-input{padding:12px 14px;border:1px solid #E2D7C9;border-radius:10px;background:#F7F3EE;color:#241B15;font:400 15px 'Public Sans',system-ui,sans-serif}.ds-input:focus{outline:2px solid #B8895A;outline-offset:1px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Workshop Ledger",
+  "overview": "The site reads like a trusted carpenter's own record of work: plain plaster walls, walnut and oak tones from the timber itself, and real photographs of jobs his team has fitted in Dubai homes.",
+  "keyCharacteristics": [
+   "Real job photographs as the main imagery",
+   "Slab-serif headings echoing the logo",
+   "Walnut, oak and plaster palette; green only for WhatsApp",
+   "Rows and lists, not icon-card grids",
+   "Thumb-reach Call/WhatsApp bar on phones"
+  ],
+  "rules": [
+   {
+    "name": "The One Green Rule",
+    "body": "Green means WhatsApp. No other element uses it.",
+    "section": "colors"
+   },
+   {
+    "name": "The Timber-Only Rule",
+    "body": "No blues, purples or gradients for decoration.",
+    "section": "colors"
+   },
+   {
+    "name": "The No-Kicker Rule",
+    "body": "No small uppercase label above a heading.",
+    "section": "typography"
+   },
+   {
+    "name": "The Slab-Is-For-Headings Rule",
+    "body": "Zilla Slab only at 17px and up.",
+    "section": "typography"
+   }
+  ],
+  "dos": [
+   "Do use the shop's own job photos for every new image.",
+   "Do write every piece of copy in English and Arabic.",
+   "Do keep WhatsApp green for WhatsApp only.",
+   "Do keep headings in Zilla Slab and small text in Public Sans/Cairo.",
+   "Do keep the Call / WhatsApp bar reachable on phones."
+  ],
+  "donts": [
+   "Don't add uppercase kicker labels above headings.",
+   "Don't stack an icon tile above a heading.",
+   "Don't use stock interior photos or present them as the shop's work.",
+   "Don't add big-number stat bands.",
+   "Don't load fonts from a third-party CDN."
+  ]
+ }
+}

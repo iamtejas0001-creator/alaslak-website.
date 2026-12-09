@@ -17,7 +17,8 @@ Netlify builds it with `npm run build` and publishes `dist/` (see `netlify.toml`
 - `src/sections/` — every part of the page as React components. They were generated from the old
   `index.html` by `scripts/convert.mjs`, so all English and Arabic text, links and photos are word for word the same.
   Edit text here.
-- `public/legacy.js` — the original page behaviour, unchanged: hero slides, scroll stories, design grid and filters,
+- `public/legacy.js` — the original page behaviour (one guard added so the "How it works" scroller
+  doesn't throw while a sub-page is open): hero slides, scroll stories, design grid and filters,
   Collections / Gallery / Carpentry / Services pages, English/Arabic switch, light/dark mode, lightbox, enquiry form,
   area search, WhatsApp messages. React starts it once the page is on screen.
 - `src/motion.js`, `src/App.jsx` — the new Framer Motion scroll effects: hero parallax and fade, sections and cards

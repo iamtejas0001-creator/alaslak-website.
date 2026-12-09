@@ -19,6 +19,7 @@ import H04Jobs from './home/H04Jobs.jsx';
 import H05BlockTeaser from './home/H05BlockTeaser.jsx';
 import H06About from './home/H06About.jsx';
 import H07Quickjobs from './home/H07Quickjobs.jsx';
+import H07bWhy from './home/H07bWhy.jsx';
 import H08Work from './home/H08Work.jsx';
 import H09Order from './home/H09Order.jsx';
 import H10Catalog from './home/H10Catalog.jsx';
@@ -50,6 +51,7 @@ export const home = [{ C: H01Top, id: "top", cls: "hs" },
   { C: H05BlockTeaser, id: "", cls: "block teaser" },
   { C: H06About, id: "about", cls: "block local" },
   { C: H07Quickjobs, id: "quickjobs", cls: "block quick" },
+  { C: H07bWhy, id: "why", cls: "why" },
   { C: H08Work, id: "work", cls: "block" },
   { C: H09Order, id: "order", cls: "block" },
   { C: H10Catalog, id: "catalog", cls: "block catdl" },

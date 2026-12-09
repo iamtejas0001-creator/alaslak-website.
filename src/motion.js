@@ -7,10 +7,11 @@ const EASE = [0.22, 1, 0.36, 1];
 const SINGLE = [
   '.head', '.hw-head', '.wl-text', '.wl-price', '.lc-intro', '.lc-sub', '.fq-side', '.asearch',
   '.enqform', '.more', '.catdl .head', '.sphero .wrap > *', '.helpband .wrap > *', '.ctaband .wrap > *',
+  '.wl-cards-h', '.why-head',
 ];
 const GROUPS = [
   '.wl-chips', '.lc-three', '.lc-prom', '.qjgrid', '.steps', '.catgrid', '.agroups', '.fq-list',
-  '.lines', '.acts', '.icons', '.codes', '.filters', '.fgrid',
+  '.lines', '.acts', '.icons', '.codes', '.filters', '.fgrid', '.wl-cards', '.why-grid',
 ];
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,13 +26,15 @@ function setupReveals(root, stops) {
   // the old page faded some blocks in with CSS; Framer Motion does it now
   root.querySelectorAll('.rv').forEach((e) => { e.classList.remove('rv'); e.style.transitionDelay = ''; });
 
+  // Reveals move elements with the CSS `translate` property, not `transform`, so the cards' CSS hover lift
+  // (which uses transform) keeps working after they have slid in.
   root.querySelectorAll(SINGLE.join(',')).forEach((el) => {
     if (done.has(el) || el.closest('.hs') || !belowFold(el)) return;
     done.add(el);
     el.style.opacity = '0';
-    el.style.transform = 'translateY(32px)';
+    el.style.translate = '0px 32px';
     stops.push(inView(el, () => {
-      animate(el, { opacity: 1, transform: 'translateY(0px)' }, { duration: 0.9, ease: EASE });
+      animate(el, { opacity: 1, translate: '0px 0px' }, { duration: 0.9, ease: EASE });
     }, { margin: '0px 0px -10% 0px' }));
   });
 
@@ -40,9 +43,9 @@ function setupReveals(root, stops) {
     done.add(group);
     const items = [...group.children].filter((c) => !done.has(c));
     if (!items.length) return;
-    items.forEach((c) => { c.style.opacity = '0'; c.style.transform = 'translateY(28px)'; });
+    items.forEach((c) => { c.style.opacity = '0'; c.style.translate = '0px 28px'; });
     stops.push(inView(group, () => {
-      animate(items, { opacity: 1, transform: 'translateY(0px)' }, {
+      animate(items, { opacity: 1, translate: '0px 0px' }, {
         duration: 0.75, ease: EASE, delay: stagger(Math.min(0.08, 0.6 / items.length)),
       });
     }, { margin: '0px 0px -8% 0px' }));

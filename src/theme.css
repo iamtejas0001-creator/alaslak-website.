@@ -149,6 +149,36 @@ footer a:hover { color: #E9C08C; }
 .wl-price::after { content: ""; position: absolute; inset: -40% -40% auto auto; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 192, 140, .28), transparent 70%); pointer-events: none; }
 .wl-price b { font-size: clamp(64px, 8vw, 104px); letter-spacing: -.03em; }
 
+/* furniture service cards under the welcome text */
+.wl-more { margin-top: clamp(56px, 7vw, 96px); }
+.wl-cards-h { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.015em; margin: 0; }
+#app[data-lang="ar"] .wl-cards-h { font-family: var(--arabic); letter-spacing: 0; }
+.wl-cards { gap: 18px; margin-top: 22px; }
+.wl-card { padding: 30px 28px; border-color: transparent; box-shadow: var(--shadow-1); background: var(--surface); }
+.wl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--oak); }
+.wl-card h3 { font-size: 21px; }
+.wl-ic { border-radius: 14px; transition: background .3s, color .3s; }
+.wl-card:hover .wl-ic { background: var(--walnut); color: var(--oak); }
+.wl-link { align-self: flex-start; padding-block: 6px; }
+
+/* "Why choose us?": workshop photo band with glass cards, inset like the dark bands */
+.why { padding-block: var(--pad-section); margin-inline: 12px; border-radius: var(--r-lg); }
+@media (max-width: 760px) { .why { margin-inline: 0; border-radius: 0; } }
+.why::after { background: linear-gradient(180deg, rgba(24, 16, 10, .72) 0%, rgba(24, 16, 10, .58) 40%, rgba(24, 16, 10, .82) 100%); }
+.why-head { max-width: 900px; margin-bottom: clamp(36px, 5vw, 64px); }
+.why-head h2 { font-size: clamp(36px, 5.4vw, 72px); line-height: 1.0; letter-spacing: -.028em; margin-top: 0; will-change: transform; }
+#app[data-lang="ar"] .why-head h2 { font-size: clamp(30px, 4.2vw, 54px); line-height: 1.25; letter-spacing: 0; }
+.why-lead { margin: 18px auto 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: #E6DACB; }
+.why-grid { gap: 18px; }
+.why-card { border-radius: var(--r-md); padding: 30px 26px; background: rgba(24, 16, 10, .5); border-color: rgba(255, 255, 255, .16);
+  transition: transform .45s var(--ease), border-color .3s, background .3s; }
+.why-card:hover { transform: translateY(-4px); border-color: rgba(233, 192, 140, .6); background: rgba(24, 16, 10, .66); }
+.why-card h3 { text-transform: none; letter-spacing: -.01em; font-size: 21px; }
+.why-ic { border-radius: 14px; background: #E9C08C; }
+.why .more { margin-top: clamp(32px, 4vw, 48px); text-align: center; }
+.why-btn { background: #E9C08C; color: #1a120c; }
+.why-btn:hover { background: #F3E9DD; color: #1a120c; }
+
 /* ---------- scroll story + how it works ---------- */
 .st-media { border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
 .st-step h3 { font-size: clamp(34px, 4.4vw, 62px); letter-spacing: -.025em; }

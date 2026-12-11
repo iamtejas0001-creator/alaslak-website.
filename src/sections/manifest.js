@@ -12,6 +12,7 @@ import B10Totop from './B10Totop.jsx';
 import B11Lb from './B11Lb.jsx';
 import B12Lp from './B12Lp.jsx';
 import B13Toast from './B13Toast.jsx';
+import B14Life from './B14Life.jsx';
 import H01Top from './home/H01Top.jsx';
 import H02HowItWorks from './home/H02HowItWorks.jsx';
 import H03Welcome from './home/H03Welcome.jsx';
@@ -36,6 +37,7 @@ export const shell = [{ C: B01Topbar, tag: "div", id: "", cls: "topbar" },
   { C: B04Carppage, tag: "main", id: "carppage", cls: "" },
   { C: B05Galpage, tag: "main", id: "galpage", cls: "" },
   { C: B06Svcpage, tag: "main", id: "svcpage", cls: "" },
+  { C: B14Life, tag: "main", id: "lifepage", cls: "lf" },
   { C: B07Footer, tag: "footer", id: "", cls: "" },
   { C: B08Mbar, tag: "nav", id: "", cls: "mbar" },
   { C: B09Help, tag: "div", id: "help", cls: "help" },

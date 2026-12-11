@@ -46,10 +46,12 @@ header .wrap { padding-block: 14px; transition: padding .4s var(--ease); }
 .xp-scrolled header .wrap { padding-block: 8px; }
 header .blogo { transition: width .4s var(--ease), height .4s var(--ease); }
 .xp-scrolled header .blogo { width: 48px; height: auto; }
-nav { gap: 6px; }
-nav a { position: relative; padding: 8px 12px; border-radius: 999px; opacity: .9; transition: background .25s, color .25s; }
+nav { gap: 2px; }
+nav a { position: relative; padding: 8px 9px; white-space: nowrap; border-radius: 999px; opacity: .9; transition: background .25s, color .25s; }
 nav a:hover { background: var(--chip); color: var(--ink); opacity: 1; }
 :root.mode-dark nav a:hover { color: var(--hdr-fg); background: rgba(255, 255, 255, .08); }
+/* Seven links do not fit beside the logo on narrow laptops; "How to order" stays in the footer. */
+@media (max-width: 1279px) { header nav a[href="#order"] { display: none; } }
 
 /* ---------- buttons ---------- */
 .btn { padding: 15px 26px; font-size: 15.5px; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .25s, color .25s, border-color .25s; }

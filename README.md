@@ -18,17 +18,16 @@ Netlify builds it with `npm run build` and publishes `dist/` (see `netlify.toml`
   `index.html` by `scripts/convert.mjs`, so all English and Arabic text, links and photos are word for word the same.
   Edit text here.
 - `public/legacy.js` — the original page behaviour (one guard added so the "How it works" scroller
-  doesn't throw while a sub-page is open): hero slides, scroll stories, design grid and filters,
+  doesn't throw while a sub-page is open): hero photo rotation and Pause button, phone menu, scroll stories, design grid and filters,
   Collections / Gallery / Carpentry / Services pages, English/Arabic switch, light/dark mode, lightbox, enquiry form,
   area search, WhatsApp messages. React starts it once the page is on screen.
-- `src/motion.js`, `src/App.jsx` — the new Framer Motion scroll effects: hero parallax and fade, sections and cards
-  sliding in, heading drift, catalog tilt, scroll progress bar, shrinking glass header. Turned off automatically for
-  visitors who ask their phone for reduced motion.
-- `src/Marquee.jsx` — the moving band of categories under the hero.
+- `src/motion.js`, `src/App.jsx` — the Framer Motion effects, kept small: hero photo drift and text fade, card groups
+  sliding in once, shrinking glass header. Turned off automatically for visitors who ask their phone for reduced motion.
+- `src/sections/manifest.js` — the order of the home page sections (hand-edited since the Dec 2026 critique).
 - `src/theme.css` — the new look, layered over the original styles (which stay in `index.html`).
 - `index.html` — original `<head>` (SEO tags, Google Analytics, fonts).
 - `scripts/prerender.mjs` — runs at the end of `npm run build` and writes the whole page into `dist/index.html`,
   so Google/Bing read the full text (as with the old site) and Netlify Forms still finds the enquiry form.
 - `public/` — photos, fonts, catalog PDFs, `contact.vcf`, `robots.txt`, `sitemap.xml`, `_headers`.
 
-Note: `scripts/convert.mjs` overwrites `src/sections/`. Only run it again if you want to re-import the old page.
+Note: `scripts/convert.mjs` overwrites `src/sections/` and would undo the Dec 2026 fixes (hero, menu, form, section order). Only run it again if you want to re-import the old page.

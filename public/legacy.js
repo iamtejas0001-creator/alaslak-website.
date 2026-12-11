@@ -54,7 +54,7 @@ const ICO={"WR": "<path d=\"M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16\" />  <path 
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const KEY1=['WR','KT','TV','WP','VD','CF','floor','doors','game'], KEY2=['plumb','elec','paint','tile','water','handy','build'];
 const ALL=[...SVC.map((x,i)=>({k:KEY1[i],code:x[0],en:x[1],ar:x[2],den:x[3],dar:x[4]})),...SVC2.map((x,i)=>({k:KEY2[i],code:'',en:x[0],ar:x[1],den:x[2],dar:x[3]}))];
-document.getElementById('icons').innerHTML=ALL.map(x=>`<a class="ic" href="#services"><span class="disc">${svg(x.k)}</span><span lang="en">${esc(x.en)}</span><span lang="ar">${x.ar}</span></a>`).join('');
+{const icEl=document.getElementById('icons');if(icEl)icEl.innerHTML=ALL.map(x=>`<a class="ic" href="#services"><span class="disc">${svg(x.k)}</span><span lang="en">${esc(x.en)}</span><span lang="ar">${x.ar}</span></a>`).join('');}
 function card(x){const n=x.code?DATA.items.filter(i=>i.c===x.code).length:0;
   const msgEn=`Hello, I need ${x.en}. Can you help?`+hiS(x.en), msgAr=`مرحباً، أحتاج خدمة ${x.ar}. هل يمكنكم المساعدة؟`+hiS(x.en);
   return `<article class="scard"><div class="stop"><span class="disc big">${svg(x.k)}</span>${x.code?`<span class="pill">${x.code}-01 … ${x.code}-${String(n).padStart(2,'0')}</span>`:''}</div>
@@ -64,7 +64,7 @@ function card(x){const n=x.code?DATA.items.filter(i=>i.c===x.code).length:0;
 document.getElementById('sc1').innerHTML=ALL.slice(0,9).map(card).join('');
 document.getElementById('sc2').innerHTML=ALL.slice(9).map(card).join('')+`<article class="scard dark"><div class="stop"><span class="disc big">${svg('more')}</span></div><h3><span lang="en">Something else?</span><span lang="ar">خدمة أخرى؟</span></h3><p><span lang="en">Send us a photo of the job and we will tell you if we can do it.</span><span lang="ar">أرسل لنا صورة العمل وسنخبرك إن كنا نستطيع تنفيذه.</span></p><div class="sact"><a class="lnk wa" target="_blank" rel="noopener" href="${WA}${encodeURIComponent('Hello, I need help with a job. Here is a photo:\n\nनमस्ते, मुझे एक काम करवाना है। फ़ोटो भेज रहा हूँ:')}"><span lang="en">Send a photo</span><span lang="ar">أرسل صورة</span></a></div></article>`;
 document.getElementById('svcpage').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;filter=a.dataset.go;drawFilters();drawGrid()});
-function route(){const h=location.hash;const co=h==='#collections', cp=h==='#carpentry', sv=h==='#services', gp=h==='#gallery'||h.startsWith('#gal-'), lf=h==='#life-in-dubai';
+function route(){const h=location.hash;{const k=pageKey();document.querySelectorAll('header nav a, .mnav a').forEach(a=>{a.getAttribute('href')===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(typeof setTitle==='function')setTitle();document.documentElement.classList.remove('nav-open');const mb=document.getElementById('menuBtn');if(mb)mb.setAttribute('aria-expanded','false')}const co=h==='#collections', cp=h==='#carpentry', sv=h==='#services', gp=h==='#gallery'||h.startsWith('#gal-'), lf=h==='#life-in-dubai';
   document.getElementById('svcpage').hidden=!sv;document.getElementById('galpage').hidden=!gp;document.getElementById('carppage').hidden=!cp;document.getElementById('colpage').hidden=!co;const lfp=document.getElementById('lifepage');if(lfp)lfp.hidden=!lf;document.getElementById('home').hidden=sv||gp||cp||co||lf;
   if(sv||cp||co||lf||h==='#gallery'){window.scrollTo(0,0);return}
   if(gp){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView());return}
@@ -140,7 +140,11 @@ lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[
 function setMode(m){document.documentElement.classList.toggle('mode-dark',m==='dark');try{localStorage.setItem('mode',m)}catch(_){}}
 document.getElementById('mode').onclick=()=>setMode(document.documentElement.classList.contains('mode-dark')?'light':'dark');
 try{setMode(localStorage.getItem('mode')||'light')}catch(_){setMode('light')}
-function setLang(l){app.dataset.lang=l;document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(_){}}
+const TITLE_EN=document.title,PAGE_T={'#collections':['Collections','المجموعات'],'#gallery':['Gallery','معرض الأعمال'],'#carpentry':['Carpentry','النجارة'],'#services':['Services','خدماتنا'],'#life-in-dubai':['Life in Dubai','الحياة في دبي']};
+function pageKey(){const h=location.hash;return h.startsWith('#gal-')?'#gallery':h}
+function setTitle(){const ar=app.dataset.lang==='ar',pg=PAGE_T[pageKey()];const base=ar?'الاسلاك الفضية | نجار في دبي':TITLE_EN;document.title=pg?(pg[ar?1:0]+' · '+(ar?'الاسلاك الفضية':'Al Aslak Al Fidiyah')):base}
+function setLang(l){app.dataset.lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ph-en]').forEach(e=>e.placeholder=e.dataset[l==='ar'?'phAr':'phEn']);setTitle();try{localStorage.setItem('lang',l)}catch(_){}}
 document.getElementById('lang').onclick=()=>setLang(app.dataset.lang==='en'?'ar':'en');
 const toast=document.getElementById('toast');let tt;
 function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,1800)}
@@ -149,28 +153,19 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{co
 try{const l=localStorage.getItem('lang');if(l)setLang(l);const f=localStorage.getItem('f');if(f&&(f==='all'||catOf(f)))filter=f}catch(_){}
 drawFilters();drawGrid();route();
 
-(function(){const hs=document.querySelector('.hs');if(!hs)return;const N=hs.querySelectorAll('.hs-slide').length,DUR=7000;
-  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,t=null,paused=false,left=DUR,start=0;
-  hs.style.setProperty('--hs-dur',DUR/1000+'s');
-  function go(i,user){i=(i+N)%N;const q=s=>hs.querySelectorAll(s);
-    q('.hs-slide').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i){const im=e.querySelector('img');im.loading='eager';im.style.animation='none';void im.offsetWidth;im.style.animation=''}});
-    q('.hs-text').forEach((e,k)=>{const on=k===i;e.classList.toggle('on',on);on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true');e.querySelector('.hs-link').tabIndex=on?0:-1});
-    q('.hs-tab').forEach((e,k)=>{e.classList.remove('on');e.classList.toggle('done',k<i);const b=e.querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation='';if(k===i){e.classList.add('on');e.setAttribute('aria-current','true')}else e.removeAttribute('aria-current')});
-    const nx=hs.querySelector(`.hs-slide[data-i="${(i+1)%N}"] img`);if(nx)nx.loading='eager';
-    cur=i;left=DUR;schedule()}
-  function schedule(){clearTimeout(t);if(rm||paused)return;start=Date.now();t=setTimeout(()=>go(cur+1),left)}
-  function pause(){if(paused)return;paused=true;hs.classList.add('paused');clearTimeout(t);left=Math.max(400,left-(Date.now()-start))}
-  function resume(){if(!paused)return;paused=false;hs.classList.remove('paused');schedule()}
-  hs.querySelectorAll('.hs-tab').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
-  const rtl=()=>app.dataset.lang==='ar';
-  document.getElementById('hsPrev').onclick=()=>go(cur+(rtl()?1:-1));document.getElementById('hsNext').onclick=()=>go(cur+(rtl()?-1:1));
-  hs.addEventListener('mouseenter',pause);hs.addEventListener('mouseleave',resume);
-  hs.addEventListener('focusin',pause);hs.addEventListener('focusout',e=>{if(!hs.contains(e.relatedTarget))resume()});
-  document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
-  hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+(rtl()?-1:1));if(e.key==='ArrowLeft')go(cur+(rtl()?1:-1))});
-  let x0=null,y0=null;hs.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  hs.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+((dx<0)!==rtl()?1:-1));x0=null},{passive:true});
-  go(0);})();
+(function(){const hs=document.querySelector('.hs');if(!hs)return;const sl=hs.querySelectorAll('.hs-slide'),N=sl.length,DUR=7000,btn=document.getElementById('hsPause');
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,t=null,stopped=false;
+  function go(i){i=(i+N)%N;sl.forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i){const im=e.querySelector('img');im.loading='eager';im.style.animation='none';void im.offsetWidth;im.style.animation=''}});
+    const nx=sl[(i+1)%N];if(nx)nx.querySelector('img').loading='eager';cur=i}
+  function play(){clearInterval(t);if(rm||stopped||document.hidden||N<2)return;t=setInterval(()=>go(cur+1),DUR)}
+  if(btn){if(rm||N<2)btn.hidden=true;btn.addEventListener('click',()=>{stopped=!stopped;btn.setAttribute('aria-pressed',String(stopped));stopped?clearInterval(t):play()})}
+  document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
+  go(0);play();})();
+/* phone menu */
+(function(){const b=document.getElementById('menuBtn'),r=document.documentElement;if(!b)return;
+  b.addEventListener('click',()=>{const o=!r.classList.contains('nav-open');r.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&r.classList.contains('nav-open')){r.classList.remove('nav-open');b.setAttribute('aria-expanded','false');b.focus()}});
+  document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>{r.classList.remove('nav-open');b.setAttribute('aria-expanded','false')}));})();
 (function(){const SEL='.card,.colpic',lp=document.getElementById('lp');let t=null,sx=0,sy=0,skip=false;
   function open(el){let pid,title,label,en,ar,hi;
     if(el.classList.contains('colpic')){const c=COLS[+el.dataset.col],n=+el.dataset.j+1;pid='col-'+c.k+'-'+n;title=c;label=String(n).padStart(2,'0');
@@ -192,8 +187,8 @@ drawFilters();drawGrid();route();
   document.addEventListener('contextmenu',e=>{const el=e.target.closest(SEL);if(!el)return;e.preventDefault();stop();if(lp.hidden)open(el)});
   const close=()=>{lp.hidden=true};document.getElementById('lpX').onclick=close;document.getElementById('lpWa').addEventListener('click',()=>setTimeout(close,300));
   lp.addEventListener('click',e=>{if(e.target===lp)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  const tip='<p class="lptip"><span lang="en">Tip: press and hold any photo to send that design to us on WhatsApp.</span><span lang="ar">نصيحة: اضغط مطولاً على أي صورة لإرسال التصميم إلينا على واتساب.</span></p>';
-  ['filters','jump','collist'].forEach(id=>document.getElementById(id).insertAdjacentHTML('beforebegin',tip));
+  const tip='<p class="lptip"><span lang="en">Tip: press and hold any photo to send that design straight to WhatsApp.</span><span lang="ar">نصيحة: اضغط مطولاً على أي صورة لإرسال التصميم مباشرة على واتساب.</span></p>';
+  ['filters','jump'].forEach(id=>document.getElementById(id).insertAdjacentHTML('beforebegin',tip));{const cl=document.getElementById('collist');if(cl)cl.insertAdjacentHTML('afterbegin',tip)}
 })();
 
 /* ---- script 5 ---- */

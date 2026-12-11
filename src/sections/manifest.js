@@ -17,10 +17,8 @@ import H01Top from './home/H01Top.jsx';
 import H02HowItWorks from './home/H02HowItWorks.jsx';
 import H03Welcome from './home/H03Welcome.jsx';
 import H04Jobs from './home/H04Jobs.jsx';
-import H05BlockTeaser from './home/H05BlockTeaser.jsx';
 import H06About from './home/H06About.jsx';
 import H07Quickjobs from './home/H07Quickjobs.jsx';
-import H07bWhy from './home/H07bWhy.jsx';
 import H08Work from './home/H08Work.jsx';
 import H09Order from './home/H09Order.jsx';
 import H10Catalog from './home/H10Catalog.jsx';
@@ -46,17 +44,19 @@ export const shell = [{ C: B01Topbar, tag: "div", id: "", cls: "topbar" },
   { C: B12Lp, tag: "div", id: "lp", cls: "lp" },
   { C: B13Toast, tag: "div", id: "toast", cls: "toast" }];
 
+// Order (Dec 2026 critique): offer and price first, real work, quick jobs, designs, then trust and contact.
+// The cartoon How-it-works story sits after the design grid, so the price and real work come first.
+// Taken off the home page: the repeat service list, the marquee, and the
+// "Why choose us?" photo band (its heading now sits over checkable facts in About, #why).
 export const home = [{ C: H01Top, id: "top", cls: "hs" },
-  { C: H02HowItWorks, id: "how-it-works", cls: "howstory" },
   { C: H03Welcome, id: "welcome", cls: "block welcome" },
   { C: H04Jobs, id: "jobs", cls: "block story-sec" },
-  { C: H05BlockTeaser, id: "", cls: "block teaser" },
-  { C: H06About, id: "about", cls: "block local" },
   { C: H07Quickjobs, id: "quickjobs", cls: "block quick" },
-  { C: H07bWhy, id: "why", cls: "why" },
   { C: H08Work, id: "work", cls: "block" },
+  { C: H02HowItWorks, id: "how-it-works", cls: "howstory" },
   { C: H09Order, id: "order", cls: "block" },
   { C: H10Catalog, id: "catalog", cls: "block catdl" },
+  { C: H06About, id: "about", cls: "block local" },
   { C: H11Areas, id: "areas", cls: "block areas" },
   { C: H12Faq, id: "faq", cls: "block faq" },
   { C: H13Contact, id: "contact", cls: "block contact" },

@@ -3,16 +3,9 @@ import { animate, inView, scroll, stagger } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-// Things that fade/slide up as they scroll into view. Items inside one group come in one after another.
-const SINGLE = [
-  '.head', '.hw-head', '.wl-text', '.wl-price', '.lc-intro', '.lc-sub', '.fq-side', '.asearch',
-  '.enqform', '.more', '.catdl .head', '.sphero .wrap > *', '.helpband .wrap > *', '.ctaband .wrap > *',
-  '.wl-cards-h', '.why-head',
-];
-const GROUPS = [
-  '.wl-chips', '.lc-three', '.lc-prom', '.qjgrid', '.steps', '.catgrid', '.agroups', '.fq-list',
-  '.lines', '.acts', '.icons', '.codes', '.filters', '.fgrid', '.wl-cards', '.why-grid',
-];
+// Card groups slide up one after another as they scroll into view. Headings and text are not animated:
+// they are on screen as soon as the page is, so nothing waits on a script to become readable.
+const GROUPS = ['.qjgrid', '.steps', '.catgrid', '.wl-cards', '.lc-prom', '.acts'];
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,22 +21,17 @@ function setupReveals(root, stops) {
 
   // Reveals move elements with the CSS `translate` property, not `transform`, so the cards' CSS hover lift
   // (which uses transform) keeps working after they have slid in.
-  root.querySelectorAll(SINGLE.join(',')).forEach((el) => {
-    if (done.has(el) || el.closest('.hs') || !belowFold(el)) return;
-    done.add(el);
-    el.style.opacity = '0';
-    el.style.translate = '0px 32px';
-    stops.push(inView(el, () => {
-      animate(el, { opacity: 1, translate: '0px 0px' }, { duration: 0.9, ease: EASE });
-    }, { margin: '0px 0px -10% 0px' }));
-  });
-
   root.querySelectorAll(GROUPS.join(',')).forEach((group) => {
     if (done.has(group) || !belowFold(group)) return;
     done.add(group);
     const items = [...group.children].filter((c) => !done.has(c));
     if (!items.length) return;
-    items.forEach((c) => { c.style.opacity = '0'; c.style.translate = '0px 28px'; });
+    // Cards stay visible until they are about to scroll in, so a page that never scrolls (print, capture,
+    // a stalled script) still shows everything.
+    stops.push(inView(group, () => {
+      if (group.getBoundingClientRect().top < window.innerHeight) return;
+      items.forEach((c) => { c.style.opacity = '0'; c.style.translate = '0px 28px'; });
+    }, { margin: '0px 0px 400px 0px' }));
     stops.push(inView(group, () => {
       animate(items, { opacity: 1, translate: '0px 0px' }, {
         duration: 0.75, ease: EASE, delay: stagger(Math.min(0.08, 0.6 / items.length)),
@@ -52,7 +40,7 @@ function setupReveals(root, stops) {
   });
 
   // Design photos: a soft zoom-out as each one appears.
-  root.querySelectorAll('#grid img, .gsec img, .st-media, .catcover img, .wl-price').forEach((el) => {
+  root.querySelectorAll('#grid img, .gsec img').forEach((el) => {
     if (!belowFold(el) || el.dataset.xpZoom) return;
     el.dataset.xpZoom = '1';
     if (el.tagName === 'IMG') {
@@ -78,22 +66,6 @@ function setupParallax(root, stops) {
       { target: hero, offset: ['start start', 'end start'] },
     ));
   }
-
-  // Big section headings drift a little slower than the page.
-  root.querySelectorAll('#home > section:not(.hs) h2').forEach((h) => {
-    stops.push(scroll(
-      animate(h, { transform: ['translateY(24px)', 'translateY(-24px)'] }, { ease: 'linear' }),
-      { target: h, offset: ['start end', 'end start'] },
-    ));
-  });
-
-  // Catalog covers tilt in as they pass.
-  root.querySelectorAll('.catcover').forEach((c, i) => {
-    stops.push(scroll(
-      animate(c, { transform: [`rotate(${i % 2 ? 4 : -4}deg) translateY(40px)`, 'rotate(0deg) translateY(0px)'] }, { ease: 'linear' }),
-      { target: c, offset: ['start end', 'center center'] },
-    ));
-  });
 }
 
 export function useScrollMotion(rootRef) {

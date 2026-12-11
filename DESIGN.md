@@ -13,19 +13,20 @@ colors:
   veneer-chip: "#EFE7DC"
   band: "#EFE6DA"
   whatsapp-green: "#177A47"
+  amber-on-dark: "#E9C08C"
   dark-bg: "#17110D"
   dark-surface: "#211913"
   dark-ink: "#F1E7DB"
 typography:
   display:
     fontFamily: "Zilla Slab, Rockwell, Georgia, serif"
-    fontSize: "clamp(42px, 5.4vw, 74px)"
+    fontSize: "clamp(40px, 5.2vw, 64px)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Zilla Slab, Rockwell, Georgia, serif"
-    fontSize: "clamp(30px, 4vw, 46px)"
+    fontSize: "clamp(32px, 4.4vw, 56px)"
     fontWeight: 700
     lineHeight: 1.08
   title:
@@ -58,7 +59,7 @@ spacing:
   sm: "14px"
   md: "24px"
   lg: "48px"
-  section: "72px"
+  section: "clamp(84px, 10vw, 148px)"
 components:
   button-whatsapp:
     backgroundColor: "{colors.whatsapp-green}"
@@ -145,7 +146,7 @@ A timber palette: dark walnut, honey oak, and pale plaster, with green reserved 
 
 ### Hierarchy
 - **Display** (700, clamp(42px,5.4vw,74px), 1.0): the hero headline only.
-- **Headline** (700, clamp(30px,4vw,46px), 1.08): one per section.
+- **Headline** (700, clamp(32px,4.4vw,56px), 1.04): one per section. Arabic: Cairo, clamp(28px,3.6vw,44px), 1.3.
 - **Title** (700, 17–21px, 1.3): card and sub-section titles.
 - **Body** (400, 16–20px, 1.6): paragraphs, max ~65ch.
 - **Label** (600, 13–15px): service rows, chips, captions, buttons. Body face, never the slab.
@@ -157,7 +158,9 @@ A timber palette: dark walnut, honey oak, and pale plaster, with green reserved 
 
 ## Layout
 
-A single 1180px centred column (`.wrap`, 20px side padding, safe-area aware). Sections stack with ~72px vertical rhythm and alternate between plaster and band backgrounds. The hero is two columns on desktop (text, then a three-photo mosaic) and stacks on screens under 900px, with the photos after the calls to action. Service lists use auto-fill rows (min 230–250px) and become one column under 640px. The areas list is collapsed on phones behind "Show all 124 areas". On phones a fixed Call / WhatsApp bar sits at the bottom and the page reserves space for it.
+A single 1280px centred column (`.wrap`, 24px side padding, 18px on phones, safe-area aware). Sections stack with a clamp(84px,10vw,148px) vertical rhythm and alternate between plaster, white and inset walnut bands. The hero is a full-width photo backdrop (four photos cross-fading every 7s, with a Pause button; no rotation for reduced motion) under one fixed, offer-led headline, the AED 200 line and the two calls to action. Home order: hero, welcome and price, real jobs, quick jobs, design grid (4 columns from 900px), how to order, catalog, about with "Why choose us?" facts, areas, FAQ, contact, enquiry form beside a WhatsApp alternative. Service lists use auto-fill rows (min 230–250px) and become one column under 640px. The areas list is collapsed on phones behind "Show all 124 areas". Under 860px the nav opens from a labelled Menu button; on phones a fixed Call / WhatsApp bar sits at the bottom, the header WhatsApp button is hidden, and the page reserves space for the bar.
+
+**Motion.** One authored moment: the hero photos drift and its text fades as you scroll past. Card groups slide up once as they arrive and stay visible until then; headings and text are never animated. No marquees, progress bars, glows or parallax headings. Everything is off for reduced motion.
 
 ## Elevation & Depth
 

@@ -287,7 +287,7 @@ function Reveal() {
           <h2 className="lf-h2"><T en="So we build to the wall you have." ar="لذلك نبني على مقاس جدارك." /></h2>
           <p><T en="Wardrobes and walk-in closets, measured on site and made in our own workshop in Al Twar." ar="خزائن وغرف ملابس، نأخذ مقاساتها في موقعك ونصنعها في ورشتنا في الطوار." /></p>
           <p className="lf-note"><T en="Photo: a real walk-in closet we built in Dubai." ar="الصورة: غرفة ملابس حقيقية من تنفيذنا في دبي." /></p>
-          <a className="btn lf-call" href="#gallery"><T en="See 110 numbered designs" ar="شاهد 110 تصاميم مرقّمة" /></a>
+          <a className="btn lf-call" href="#gallery"><T en="See 112 numbered designs" ar="شاهد 112 تصاميم مرقّمة" /></a>
         </motion.div>
       </div>
     </section>
